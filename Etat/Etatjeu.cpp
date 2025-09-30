@@ -150,4 +150,17 @@ void Etatjeu::render(sf::RenderTarget *cible)
         
     this->player->render(this->window);
     this->renderBoutons(cible);
+    truc_arrache.setSize(sf::Vector2f(300.f, 150.f));
+    truc_arrache.setPosition(
+        (300.f) / 2.f,
+        (500.f) / 2.f
+    );
+    window->draw(truc_arrache);
+}
+
+sf::Vector2f Etatjeu::getPlayerPosition() const
+{
+    if (this->player)
+        return this->player->getPosition();
+    return sf::Vector2f(0.f, 0.f);
 }

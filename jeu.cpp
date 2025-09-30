@@ -51,6 +51,12 @@ void Jeu::initWindow() // fonction pour la taille et tout de la window
     }
     this->window->setFramerateLimit(framerate_limit);            // définis le max framerate
     this->window->setVerticalSyncEnabled(vertical_sync_enabled); // permet de définir la synchro verticale
+
+    this->vue = sf::View(sf::FloatRect(0.f, 0.f, window_bounds.width, window_bounds.height));
+
+    this->vue.setSize(window_bounds.width, window_bounds.height);
+    this->vue.setCenter(window_bounds.width / 2.f, window_bounds.height / 2.f);
+    this->window->setView(this->vue);
 }
 
 void Jeu::initKeys()
@@ -179,8 +185,26 @@ void Jeu::lancer()
 {
     while (this->window->isOpen())
     {
-        this->mettreajourdt();
-        this->mettreajour();
-        this->render();
+        this->mettreajourdt();       // calcule delta time
+        this->mettreajour();         // met à jour l’état actif
+        this->render();              // dessine
+
+        // Caméra : demander au state courant la position du joueur
+        if (!this->etats.empty())
+        {
+            Etatjeu* etatJeu = dynamic_cast<Etatjeu*>(this->etats.top());
+            if (etatJeu) // si l’état courant est bien Etatjeu
+            {
+                sf::Vector2f playerPos = etatJeu->getPlayerPosition();
+
+                // déplace la vue sur le joueur
+                this->vue.setCenter(playerPos);
+                this->window->setView(this->vue);
+
+                // debug
+                /*std::cout << "Player pos : " << playerPos.x 
+                          << " " << playerPos.y << std::endl;*/
+            }
+        }
     }
 }

@@ -15,10 +15,11 @@ class Jeu
 private:
     //bool estdansinven = false;
     sf::Font font;
-    Entitee player;
+    //Entitee player;
 
     // Variables
     sf::RenderWindow *window;
+    sf::View vue;
     sf::Event sfEvent;
     std::vector<sf::VideoMode> videoModes;
     sf::ContextSettings windowSettings;

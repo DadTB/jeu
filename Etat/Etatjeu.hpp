@@ -7,6 +7,7 @@ class Etatjeu : public Etat
 private:
     Joueur* player;
     sf::Font font;
+    sf::RectangleShape truc_arrache;
 
     std::map<std::string, Bouton*> boutons;
 
@@ -28,4 +29,5 @@ public:
     void mettreajour(const float& dt);
     void renderBoutons(sf::RenderTarget* cible);
     void render(sf::RenderTarget* cible);
+    sf::Vector2f getPlayerPosition() const;
 };

@@ -41,4 +41,7 @@ public:
 
     virtual void mettreajour(const float& dt);
     virtual void render(sf::RenderTarget* target);
+
+    // Getter pour la position
+    sf::Vector2f getPosition() const;
 };
