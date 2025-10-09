@@ -79,12 +79,12 @@ void Entitee::render(sf::RenderTarget* cible)
 // getter pour la position
 sf::Vector2f Entitee::getPosition() const
 {
-    std::cout << "getPosition appelé" << std::endl;
+    //std::cout << "getPosition appelé" << std::endl;
     if (this->sprite)
     {
-        std::cout << "Sprite OK, pos = " 
+        /*std::cout << "Sprite OK, pos = " 
                   << this->sprite->getPosition().x << " " 
-                  << this->sprite->getPosition().y << std::endl;
+                  << this->sprite->getPosition().y << std::endl;*/
         return this->sprite->getPosition();
     }
     else

@@ -9,6 +9,11 @@ ComposantHitbox::ComposantHitbox(sf::Sprite& sprite, float offset_x, float offse
     this->hitbox.setOutlineColor(sf::Color::Blue);
 }
 
+ComposantHitbox::~ComposantHitbox()
+{
+    
+}
+
 bool ComposantHitbox::verifcollision(const sf::FloatRect& frect)
 {
     return this->hitbox.getGlobalBounds().intersects(frect);

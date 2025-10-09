@@ -15,7 +15,6 @@ class Jeu
 private:
     //bool estdansinven = false;
     sf::Font font;
-    //Entitee player;
 
     // Variables
     sf::RenderWindow *window;

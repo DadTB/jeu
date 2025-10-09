@@ -15,6 +15,7 @@
 #include <vector>
 #include <stack>
 #include <map>
+#include "../Composant/Hitbox.cpp"
 
 class Entitee
 {

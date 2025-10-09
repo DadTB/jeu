@@ -19,7 +19,6 @@ void Jeu::initWindow() // fonction pour la taille et tout de la window
     this->videoModes = sf::VideoMode::getFullscreenModes();
 
     std::string title = "Daggerfall2";
-    //sf::VideoMode window_bounds(1800, 1000);
     sf::VideoMode window_bounds = sf::VideoMode::getDesktopMode();
     bool fullscreen = false;
     unsigned framerate_limit = 120;
@@ -185,11 +184,10 @@ void Jeu::lancer()
 {
     while (this->window->isOpen())
     {
-        this->mettreajourdt();       // calcule delta time
-        this->mettreajour();         // met à jour l’état actif
-        this->render();              // dessine
+        this->mettreajourdt();
+        this->mettreajour();
+        this->render();
 
-        // Caméra : demander au state courant la position du joueur
         if (!this->etats.empty())
         {
             Etatjeu* etatJeu = dynamic_cast<Etatjeu*>(this->etats.top());
