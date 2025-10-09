@@ -92,19 +92,19 @@ void Etatjeu::mettreajourinput(const float &dt)
     // met à jour les input du joueur
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_HAUT"))))
     {
-        this->player->bouger(dt, 0.f, -1.f); // Déplacer vers le haut 
+        this->player->bouger(dt, 0.f, -1.f, murs); // Déplacer vers le haut 
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_BAS"))))
     {
-        this->player->bouger(dt, 0.f, 1.f); // Déplacer vers le bas
+        this->player->bouger(dt, 0.f, 1.f, murs); // Déplacer vers le bas
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_GAUCHE"))))
     {
-        this->player->bouger(dt, -1.f, 0.f); // Déplacer vers la gauche
+        this->player->bouger(dt, -1.f, 0.f, murs); // Déplacer vers la gauche
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_DROITE"))))
     {
-        this->player->bouger(dt, 1.f, 0.f); // Déplacer vers la droite
+        this->player->bouger(dt, 1.f, 0.f, murs); // Déplacer vers la droite
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("FERMER"))))
     {
@@ -155,6 +155,7 @@ void Etatjeu::render(sf::RenderTarget *cible)
         (300.f) / 2.f,
         (500.f) / 2.f
     );
+    this->murs.push_back(truc_arrache);
     window->draw(truc_arrache);
 }
 

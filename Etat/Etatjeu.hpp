@@ -8,6 +8,7 @@ private:
     Joueur* player;
     sf::Font font;
     sf::RectangleShape truc_arrache;
+    std::vector<sf::RectangleShape> murs;
 
     std::map<std::string, Bouton*> boutons;
 

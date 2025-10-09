@@ -25,6 +25,9 @@ private:
 protected:
     sf::Texture* texture;
     sf::Sprite* sprite;
+    ComposantHitbox* hitbox;
+    sf::Vector2f position; // position du personnage dans le monde
+    sf::Vector2f direction;           // Direction du mouvement
 
     float vitessedeplacement;
 
@@ -38,7 +41,7 @@ public:
     // Fonctions
 
     virtual void defPosition(const float x, const float y, sf::RenderWindow *window);
-    virtual void bouger(const float& dt, const float dir_x, const float dir_y);
+    virtual void bouger(const float& dt, const float dir_x, const float dir_y, std::vector<sf::RectangleShape> &murs);
 
     virtual void mettreajour(const float& dt);
     virtual void render(sf::RenderTarget* target);
