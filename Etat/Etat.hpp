@@ -10,6 +10,7 @@
 //#include "../Entitee/Entitee.cpp"
 #include "../Entitee/Joueur.cpp"
 #include "../Bouton.cpp"
+#include "../Monde/Generation.cpp"
 
 class Etat //classe abstraite, toutes les classes de menu doivent hériter de cette classe
 {

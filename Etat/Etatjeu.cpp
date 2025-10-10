@@ -64,6 +64,12 @@ void Etatjeu::initBoutons()
         sf::Color(70, 70, 70, 200), sf::Color(150, 150, 150, 255), sf::Color(20, 20, 20, 200));
 }
 
+void Etatjeu::initMonde()
+{
+    this->monde = new Generation(this->window);
+}
+
+
 ///////////////////////////////////////////
 // Constructeurs et destructeurs
 ///////////////////////////////////////////
@@ -75,6 +81,7 @@ Etatjeu::Etatjeu(sf::RenderWindow *window, std::map<std::string, int>* supported
     this->initTextures();
     this->initJoueur();
     this->initBoutons();
+    this->initMonde();
 }
 
 Etatjeu::~Etatjeu()
@@ -92,19 +99,19 @@ void Etatjeu::mettreajourinput(const float &dt)
     // met à jour les input du joueur
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_HAUT"))))
     {
-        this->player->bouger(dt, 0.f, -1.f, murs); // Déplacer vers le haut 
+        this->player->bouger(dt, 0.f, -1.f, this->monde->murs); // Déplacer vers le haut 
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_BAS"))))
     {
-        this->player->bouger(dt, 0.f, 1.f, murs); // Déplacer vers le bas
+        this->player->bouger(dt, 0.f, 1.f, this->monde->murs); // Déplacer vers le bas
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_GAUCHE"))))
     {
-        this->player->bouger(dt, -1.f, 0.f, murs); // Déplacer vers la gauche
+        this->player->bouger(dt, -1.f, 0.f, this->monde->murs); // Déplacer vers la gauche
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("BOUGER_DROITE"))))
     {
-        this->player->bouger(dt, 1.f, 0.f, murs); // Déplacer vers la droite
+        this->player->bouger(dt, 1.f, 0.f, this->monde->murs); // Déplacer vers la droite
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key(this->keybinds.at("FERMER"))))
     {
@@ -150,13 +157,7 @@ void Etatjeu::render(sf::RenderTarget *cible)
         
     this->player->render(this->window);
     this->renderBoutons(cible);
-    truc_arrache.setSize(sf::Vector2f(300.f, 150.f));
-    truc_arrache.setPosition(
-        (300.f) / 2.f,
-        (500.f) / 2.f
-    );
-    this->murs.push_back(truc_arrache);
-    window->draw(truc_arrache);
+    this->monde->render(this->window);
 }
 
 sf::Vector2f Etatjeu::getPlayerPosition() const

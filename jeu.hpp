@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <SFML/Graphics.hpp>
 
-#include "Monde/generationterrain.cpp"
 #include "Composant/deplacement.cpp"
 #include "Inventaire/inventaire.cpp"
 #include "Etat/MenuprincipalEtat.cpp"

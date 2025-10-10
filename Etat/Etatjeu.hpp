@@ -7,8 +7,9 @@ class Etatjeu : public Etat
 private:
     Joueur* player;
     sf::Font font;
-    sf::RectangleShape truc_arrache;
-    std::vector<sf::RectangleShape> murs;
+    Generation* monde;
+    //sf::RectangleShape truc_arrache;
+    //std::vector<sf::RectangleShape> murs;
 
     std::map<std::string, Bouton*> boutons;
 
@@ -18,6 +19,7 @@ private:
     void initJoueur();
     void initBoutons();
     void initFonts();
+    void initMonde();
 
 public:
     Etatjeu(sf::RenderWindow* window, std::map<std::string, int>* supportedKeys, std::stack<Etat*>* etats);
